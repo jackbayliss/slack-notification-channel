@@ -9,6 +9,7 @@ use Illuminate\Notifications\Slack\BlockKit\Blocks\ContextBlock;
 use Illuminate\Notifications\Slack\BlockKit\Blocks\DividerBlock;
 use Illuminate\Notifications\Slack\BlockKit\Blocks\HeaderBlock;
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ImageBlock;
+use Illuminate\Notifications\Slack\BlockKit\Blocks\MarkdownBlock;
 use Illuminate\Notifications\Slack\BlockKit\Blocks\SectionBlock;
 use Illuminate\Notifications\Slack\Contracts\BlockContract;
 use Illuminate\Support\Arr;
@@ -163,6 +164,16 @@ class SlackMessage implements Arrayable
         if ($callback) {
             $callback($image);
         }
+
+        return $this;
+    }
+
+    /**
+     * Add a new Markdown block to the message.
+     */
+    public function markdownBlock(string $text): self
+    {
+        $this->blocks[] = new MarkdownBlock($text);
 
         return $this;
     }

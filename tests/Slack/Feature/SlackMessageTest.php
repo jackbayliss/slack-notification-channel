@@ -329,6 +329,21 @@ class SlackMessageTest extends TestCase
         ]);
     }
 
+    public function test_it_can_contain_markdown_blocks(): void
+    {
+        $this->sendNotification(function (SlackMessage $message) {
+            $message->markdownBlock('**Hello** world');
+        })->assertNotificationSent([
+            'channel' => '#ghost-talk',
+            'blocks' => [
+                [
+                    'type' => 'markdown',
+                    'text' => '**Hello** world',
+                ],
+            ],
+        ]);
+    }
+
     public function test_it_can_contain_section_blocks(): void
     {
         $this->sendNotification(function (SlackMessage $message) {
